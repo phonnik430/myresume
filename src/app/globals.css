@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #3b0764;
+  --color-accent: #7c3aed;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --animate-rise: rise 0.45s ease-out both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes routefade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+/* Scroll-reveal: visible by default (no-JS safe); armed only after JS confirms IO support */
+.reveal { opacity: 1; }
+.reveal[data-armed="true"] { opacity: 0; }
+.reveal.is-in { animation: reveal 0.45s ease-out both; }
+
+/* Route transition fade */
+.route-fade { animation: routefade 0.25s ease both; }
+
+/* Skill bar fill on reveal */
+.skill-fill { transition: width 0.8s ease-out; }
+
+:root {
+  --background: #faf9fc;
+  --foreground: #1e1b28;
+  --card: #ffffff;
+  --muted: #5b5670;
+  --border: #e3dff0;
+  --grid-stroke: transparent;
+  --glow-a: transparent;
+  --glow-b: transparent;
+}
+
+.dark {
+  --background: #171221;
+  --foreground: #f2effa;
+  --card: #201830;
+  --muted: #b8b1d4;
+  --border: #33254d;
+  --grid-stroke: transparent;
+  --glow-a: transparent;
+  --glow-b: transparent;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection { background: rgb(124 58 237 / 0.2); }
+
+/* Plain bordered surface — no blur, no shadow lift, no radius theatre */
+.paper {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: border-color 0.15s ease;
+}
+.paper:hover { border-color: #7c3aed; }
+.dark .paper:hover { border-color: #8b5cf6; }
+
+/* Inline icon holder — bare glyph, no chip background */
+.icon-plain {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #7c3aed;
+  flex-shrink: 0;
+}
+.dark .icon-plain { color: #a78bfa; }
+
+/* Plain rule under section headings */
+.rule-accent {
+  background: #7c3aed;
+}
+.dark .rule-accent { background: #8b5cf6; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--background); }
+::-webkit-scrollbar-thumb { background: #c9c2e0; border-radius: 4px; }
+.dark ::-webkit-scrollbar-thumb { background: #4c3a75; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal[data-armed="true"] { opacity: 1; }
+  .route-fade { animation: none; }
+}
